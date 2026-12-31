@@ -552,6 +552,7 @@ lazy val spark = (project in file("spark-unified"))
   .disablePlugins(JavaFormatterPlugin, ScalafmtPlugin)
   .settings (
     name := "delta-spark",
+    version := "4.5.0-backport",
     commonSettings,
     scalaStyleSettings,
     sparkMimaSettings,
@@ -636,7 +637,7 @@ lazy val spark = (project in file("spark-unified"))
     // are lost when sparkV2 is filtered out. We re-add them explicitly here.
     pomPostProcess := { node =>
       val internalModules = internalModuleNames.value
-      val ver = version.value
+      val ver = (ThisBuild / version).value
       import scala.xml._
       import scala.xml.transform._
 
